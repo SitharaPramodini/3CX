@@ -1,0 +1,61 @@
+$(document).ready(function() {
+  if($(".smart-scroll").length > 0){
+    var $smartScroll = $(".smart-scroll");
+    var $bestwebIcon = $(".bestweb-icon");
+    var $bestwebWidget = $(".bestweb-widget");
+    var $footerSec = $("#footerSection");
+    var isHiddenAtFooter = false;
+    var scrollTicking = false;
+
+    setTimeout(function () {
+      $smartScroll.removeClass('scrolled-down').addClass('scrolled-up');
+    }, 3000);
+
+    window.addEventListener('scroll', function() {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(function() {
+        scrollTicking = false;
+        var docscroll_top = window.pageYOffset || document.documentElement.scrollTop;
+        var bdyHeight = document.body.scrollHeight;
+        var ftrHeight = $footerSec.length ? $footerSec[0].offsetHeight : 0;
+        var winHeight = window.innerHeight;
+        var nearFooter = docscroll_top > (bdyHeight - winHeight - ftrHeight);
+
+        if (nearFooter && !isHiddenAtFooter) {
+          isHiddenAtFooter = true;
+          $smartScroll.add($bestwebIcon).add($bestwebWidget).addClass('d-none');
+        } else if (!nearFooter && isHiddenAtFooter) {
+          isHiddenAtFooter = false;
+          $smartScroll.removeClass('d-none scrolled-down').addClass('scrolled-up');
+          $bestwebIcon.removeClass('d-none');
+          if (!$bestwebWidget.hasClass('closed')) {
+            $bestwebWidget.removeClass('d-none');
+          }
+        }
+      });
+    }, { passive: true });
+  }
+
+  var facebookBtn = $(".fb-btn");
+  var facebookMBtn = $(".fbm-btn");
+  var twitterBtn = $(".tw-btn");
+  var instagramBtn = $(".insta-btn");
+  var viberBtn = $(".vibr-btn");
+  var whatsappBtn = $(".whtsap-btn");
+  var gBtn = $(".g-btn");
+  var copyBtn = $(".copy-btn");
+
+  function init() {
+    let postUrl = encodeURI(document.location.href);
+    let postTitle = encodeURI("Hi everyone, please check this out: ");
+    facebookBtn.attr("href",`https://www.facebook.com/sharer.php?u=${postUrl}`);
+    twitterBtn.attr("href", `https://twitter.com/share?url=${postUrl}&text=${postTitle}`);
+    instagramBtn.attr( "href",`https://instagram.com/pin/create/bookmarklet/?url=${postUrl}`);
+    viberBtn.attr("href", `https://3p3x.adj.st/?adjust_t=u783g1_kw9yml&adjust_fallback=https%3A%2F%2Fwww.viber.com%2F%3Futm_source%3DPartner%26utm_medium%3DSharebutton%26utm_campaign%3DDefualt&adjust_campaign=Sharebutton&adjust_deeplink=` + encodeURIComponent("viber://forward?text=" + encodeURIComponent(postTitle + " " + postUrl)));
+    whatsappBtn.attr("href",`https://wa.me/?text=${postTitle} ${postUrl}`);
+    gBtn.attr("href",`https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&body=${postUrl}`);
+    copyBtn.attr("href",`` );
+  }
+  init();
+});

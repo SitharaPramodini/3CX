@@ -1,0 +1,133 @@
+function startClock() {
+    // 1. මේක අනිවාර්යයෙන්ම function එක ඇතුළතම තියෙන්න ඕනේ
+    var mainOnlyPages = ["/", "/index.php", "/home"];
+    
+    if (mainOnlyPages.indexOf(window.location.pathname) === -1 && ($(".text_stime_si").text().trim() !== "" || $(".text_stime_en").text().trim() !== "")) {
+        return; // දැන් මේ return එක නීත්‍යානුකූලයි
+    }
+
+    // 2. ඉතිරි ඔරලෝසු කේතය මෙතැන් සිට...
+    if (clockTimer) clearInterval(clockTimer);
+    // ... setInterval කේතය ...
+}
+
+var us_names = ['sampathsl','porondam','matchme','panchayudha','panchayudhasl'];
+var ctime = moment().format('mm');
+var active_username = ctime%us_names.length;
+
+var server_dstime = null;
+var server_stime = null;
+var ctime = null;
+var timeOutTask = null;
+function calculateTime(){
+  var ntime = new Date();
+  if(ctime.getSeconds()!=ntime.getSeconds()){
+    server_dstime = moment(server_dstime).add(1, 'seconds');
+    server_stime = moment(server_stime).add(1, 'seconds');
+    var ampm_text = server_dstime.format("A") == "AM" ? "පෙ.ව." : "ප.ව.";
+    if ($("#Current_Time").length) {
+      $("#Current_Time").text(ampm_text+" "+server_stime.format("hh:mm:ss"));
+    }
+    if ($(".text_stime_si").length) {
+      $(".text_stime_si").text(ampm_text+" "+server_stime.format("hh:mm:ss (A)"));
+    }
+    if(server_dstime.format("hh:mm:ss")!=server_stime.format("hh:mm:ss")){
+      $(".dstime_cont").css('display','');
+      $(".text_dstime_si").text(ampm_text+" "+server_dstime.format("hh:mm:ss (A)"));
+    }else{
+      $(".dstime_cont").css('display','none');
+    }
+    ctime = ntime;
+  }
+  timeOutTask = setTimeout(calculateTime,1000);
+}
+
+/* main-script.js හි පවතින syncTime ශ්‍රිතය වෙනුවට මෙය පාවිච්චි කරන්න */
+function syncTime(){
+  var requst_time = (new Date()).valueOf();
+  location_data['request_time'] = requst_time;
+  
+  $.ajax({
+    url: "/astrolib/server_time.php",
+    data: location_data,
+    dataType: "jsonp",
+    success: function(data) {
+      var now_time = (new Date()).valueOf();
+      var send_diff = data.diff;
+      var sr_time = data.server_time;
+      var rec_diff = now_time - sr_time;
+      var rtime = (rec_diff - now_time + requst_time - send_diff) / 2;
+
+      // ✅ Safari සඳහා Moment.js මඟින්ම දින Parse කිරීම (Invalid Date දෝෂය මඟහැරේ)
+      server_dstime = moment(data.dstime.dst.date, "YYYY-MM-DD HH:mm:ss").add(rec_diff - rtime, 'ms');
+      server_stime = moment(data.stime.st.date, "YYYY-MM-DD HH:mm:ss").add(rec_diff - rtime, 'ms');
+
+      ctime = new Date();
+      clearTimeout(timeOutTask);
+      calculateTime();
+    }
+  });
+  setTimeout(syncTime, 30000);
+}
+
+function showPosition(position) {
+  localStorage.setItem("location_permission",true);
+  var tz = null;
+  $.ajax({
+    url: 'https://secure.geonames.org/timezoneJSON?lat=' + position.coords.latitude + '&lng=' + position.coords.longitude + '&username='+us_names[active_username]+'',
+    data: 'data',
+    dataType: "json",
+    success: function(tz) {
+      $.ajax({
+        url: 'https://secure.geonames.org/findNearbyPlaceNameJSON?lat=' + position.coords.latitude + '&lng=' + position.coords.longitude + '&username='+us_names[active_username]+'',
+        dataType: "json",
+        success: function(d) {
+          location_data.city = d.geonames[0].toponymName;
+          location_data.country = tz.countryName;
+          location_data.dst = tz.dstOffset;
+          location_data.gmt = tz.gmtOffset;
+          location_data.lat = tz.lat;
+          location_data.lng = tz.lng;
+          location_data.timezone = tz.timezoneId;
+          var location_display = location_data.country=="Sri Lanka" ? "ශ්‍රී ලංකාවේ" : location_data.city+", "+ location_data.country;
+          $(".location_name").text(location_display);
+          syncTime();
+        }
+      });
+    }
+  });
+}
+
+function accLocation(){
+  navigator.geolocation.getCurrentPosition(showPosition,catchError);
+}
+
+function catchError(data){
+  if(data.code==1){
+    localStorage.setItem("location_permission",false);
+  }
+}
+
+$(document).ready(function(){
+  syncTime();
+  $(".pcrtime").on("click",function(e){
+    e.preventDefault();
+    accLocation();
+  });
+
+  $.ajax({
+    url: '/astrolib/location_calc.php',
+    method: "POST",
+    dataType: "json",
+    data: {
+      "action" : "get_location"
+    },
+    success: function(d) {
+      location_data = d.data;
+      var location = location_data.country == "Sri Lanka" ? "ශ්‍රී ලංකාවේ" : location_data.city+", "+location_data.country;
+      $(".location_name").text(location);
+      syncTime();
+    }
+  });
+
+});

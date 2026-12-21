@@ -1,0 +1,573 @@
+@import "tailwindcss";
+
+body {
+  background-color: #000000;
+}
+
+.btn {
+  background-color: #ff6000;
+  letter-spacing: 1px;
+  border-radius: 50px;
+}
+.btn:hover {
+  background-color: #f83d00;
+}
+
+.home {
+  height: auto;
+}
+
+/* Typewriter effect */
+@keyframes typing {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* Blinking cursor effect */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.typewriter {
+  display: inline-block;
+  overflow: hidden; /* Ensures that extra text is hidden during animation */
+  white-space: nowrap; /* Ensures text stays in one line */
+  position: relative;
+  opacity: 0; /* Start hidden until it comes into view */
+  font-size: inherit; /* Ensures the typewriter text matches the surrounding text */
+}
+
+.typewriter.animate {
+  opacity: 1; /* Make the text visible when animation starts */
+  animation:
+    typing 5s steps(30) 1,
+    step-end infinite; /* Run typing once, cursor blinks after */
+}
+
+/* Optional: Add responsive adjustments */
+@media (max-width: 768px) {
+  .typewriter {
+    font-size: 2rem; /* Adjusts font size for smaller screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .typewriter {
+    font-size: 1.3rem; /* Adjusts font size further for mobile */
+  }
+}
+
+/**/
+
+/* Gradient CSS for Card */
+.card {
+  width: 31%;
+  background: Linear-gradient(-45deg, #ecc7c5, #aaaff4, #f0aaa9, #c1c5f9, #f1c4c3);
+  background-size: 400% 400%;
+}
+.card:hover {
+  animation: moveGradient 4s ease infinite; /* Apply the moving animation on hover */
+}
+/* Keyframes for moving the gradient */
+@keyframes moveGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 50%; /* Gradually move the gradient across */
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    width: 95%;
+  }
+}
+span.typewriter.pb-4.animate {
+  position: relative; /* Needed for the absolute positioning of the pseudo-element */
+  display: inline-block; /* Ensures the element behaves like an inline-block */
+  padding-bottom: 0.5rem; /* Adds space for the border to appear */
+}
+
+span.typewriter.pb-4.animate::after {
+  content: ""; /* Creates a blank pseudo-element */
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 1.5rem; /* Makes the border 1.5rem from the right */
+  height: 0.5rem; /* Sets the thickness of the border */
+  background-color: #ff6000; /* Color of the border */
+  animation: blinkBorder 0.4s infinite; /* Apply the blinking animation */
+}
+
+/* Keyframes for the blinking effect */
+@keyframes blinkBorder {
+  0%,
+  100% {
+    opacity: 1; /* Fully visible */
+  }
+  50% {
+    opacity: 0; /* Invisible in the middle of the animation */
+  }
+}
+
+/* Card animation: slide from bottom */
+.card-container {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.9s ease-in-out;
+}
+
+.card-container.cards-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-animate {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s ease-in-out;
+}
+
+.cards-visible .card-animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-animate.delay-1 {
+  transition-delay: 0.4s;
+}
+
+.card-animate.delay-2 {
+  transition-delay: 0.7s;
+}
+
+.card-animate.delay-3 {
+  transition-delay: 1s;
+}
+
+.icon {
+  font-size: 3.5rem; /* Adjust this for the icon size */
+  transition: transform 0.3s ease-in-out; /* Smooth transition for transform */
+}
+.card:hover .icon {
+  transform: scale(1.2) rotate(5deg); /* Zoom in and rotate by 30 degrees */
+}
+
+/* p {
+  transition: transform 0.3s ease-in-out; 
+}
+h2{
+  transition: transform 0.3s ease-in-out; 
+}
+.card:hover p {
+  transform: scale(1.05);
+}
+.card:hover h2 {
+  transform: scale(1.1); 
+} */
+
+.blob {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 500px;
+  height: 500px;
+  border-radius: 100%;
+  background-image: linear-gradient(#2e62e5 10%, #254797);
+  filter: blur(250px);
+  transition: all 450ms ease-out;
+  position: fixed;
+  pointer-events: none;
+  left: 0;
+  top: 0;
+  transform: translate(calc(-50% + 15px), -50%);
+  z-index: -1;
+}
+.arricon {
+  transition: transform 0.3s ease-in-out; /* Smooth transition for transform */
+}
+.card2:hover .arricon {
+  transform: rotate(-40deg); /* Zoom in and rotate by 30 degrees */
+}
+.num {
+  transition: color 0.3s ease-in-out; /* Smooth transition for color */
+}
+.card2:hover .num {
+  color: #ff6000; /* Zoom in and rotate by 30 degrees */
+}
+
+/* contact us  */
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+    /* scale: 0.5; */
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0px);
+    /* scale: 1; */
+  }
+}
+@keyframes appearDiscover {
+  from {
+    opacity: 0;
+    /* transform: translateX(100px); */
+    scale: 0.5;
+  }
+  to {
+    opacity: 1;
+    /* transform: translateX(0px); */
+    scale: 1;
+  }
+}
+@keyframes appearleft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+    /* scale: 0.5; */
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0px);
+    /* scale: 1; */
+  }
+}
+
+.anim {
+  animation: appear linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 20%;
+}
+
+.left-anim {
+  animation: appearleft linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+}
+
+.animicon {
+  animation: appearDiscover linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+}
+
+.home {
+  animation: appearleft linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 40%;
+}
+
+.cyberleft {
+  animation: appearDiscover linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 40%;
+}
+
+/* customizing scrollbar  */
+::-webkit-scrollbar {
+  width: 0.3rem;
+}
+::-webkit-scrollbar {
+  height: 0rem;
+}
+/* Track */
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #ff6000;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #9c3c01;
+}
+
+.blurred-box {
+  filter: blur(16px);
+}
+
+.blurred-box:after {
+  filter: blur(16px);
+}
+
+/* ============================================================
+   WhyChoose - minimal version. Clean dark bg, simple feature
+   rows with hover, plain image frame.
+   ============================================================ */
+
+.why-section {
+  position: relative;
+  /* background: #0a0f1c; */
+  background: #000000;
+  padding: 4rem 1rem;
+}
+
+/* ===== LEFT - text + features ===== */
+
+.why-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: #ff6000;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 500ms ease,
+    transform 500ms ease;
+}
+.why-content.is-visible .why-eyebrow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.why-heading {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  margin: 0 0 1rem;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 600ms ease 100ms,
+    transform 600ms ease 100ms;
+}
+.why-content.is-visible .why-heading {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Typewriter accent on "Businesses" - kept because it's part of the brand */
+.why-heading-accent {
+  position: relative;
+  display: inline-block;
+  color: #ff6000;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  width: 0;
+  border-right: 3px solid transparent;
+}
+.why-content.is-visible .why-heading-accent {
+  animation:
+    whyTyping 1.4s steps(10, end) 800ms forwards,
+    whyCaret 700ms step-end infinite 800ms;
+}
+@keyframes whyTyping {
+  from {
+    width: 0;
+  }
+  to {
+    width: 10.5ch;
+  }
+}
+@keyframes whyCaret {
+  0%,
+  100% {
+    border-right-color: #ff6000;
+  }
+  50% {
+    border-right-color: transparent;
+  }
+}
+
+.why-subtitle {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 2rem;
+  line-height: 1.6;
+  max-width: 480px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 500ms ease 250ms,
+    transform 500ms ease 250ms;
+}
+.why-content.is-visible .why-subtitle {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Feature list ===== */
+
+.why-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.why-feature {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    transform 350ms ease,
+    opacity 500ms ease;
+  transition-delay: calc(var(--i, 0) * 80ms + 400ms);
+}
+.why-content.is-visible .why-feature {
+  opacity: 1;
+  transform: translateX(0);
+}
+.why-feature:hover {
+  background: rgba(255, 96, 0, 0.06);
+  border-color: rgba(255, 96, 0, 0.3);
+}
+
+.why-feature-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  background: rgba(255, 96, 0, 0.12);
+  border: 1px solid rgba(255, 96, 0, 0.25);
+  color: #ff8a3d;
+  transition:
+    background 250ms ease,
+    color 250ms ease;
+}
+.why-feature:hover .why-feature-icon {
+  background: #ff6000;
+  color: #fff;
+}
+
+.why-feature-title {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.why-feature-arrow {
+  flex-shrink: 0;
+  color: #ff8a3d;
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+.why-feature:hover .why-feature-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ===== RIGHT - image ===== */
+
+.why-image-frame {
+  position: relative;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 700ms ease 150ms,
+    transform 700ms ease 150ms;
+}
+.why-image.is-visible .why-image-frame {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.why-image-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.5);
+}
+
+/* Subtle orange corner brackets */
+.why-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #ff6000;
+  pointer-events: none;
+}
+.why-corner-tl {
+  top: -6px;
+  left: -6px;
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 6px;
+}
+.why-corner-tr {
+  top: -6px;
+  right: -6px;
+  border-left: none;
+  border-bottom: none;
+  border-top-right-radius: 6px;
+}
+.why-corner-bl {
+  bottom: -6px;
+  left: -6px;
+  border-right: none;
+  border-top: none;
+  border-bottom-left-radius: 6px;
+}
+.why-corner-br {
+  bottom: -6px;
+  right: -6px;
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 6px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .why-eyebrow,
+  .why-heading,
+  .why-subtitle,
+  .why-feature,
+  .why-feature-icon,
+  .why-feature-arrow,
+  .why-image-frame {
+    transition: none !important;
+    opacity: 1;
+    transform: none;
+  }
+  .why-heading-accent {
+    animation: none !important;
+    width: auto;
+    border-right: none;
+  }
+}

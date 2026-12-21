@@ -1,0 +1,55 @@
+function setSize1(){
+  var docWidth = parseInt($("body").css("width"));
+  if(docWidth<440 || docWidth>991){
+    $(".d-contact").removeClass('d-none');
+    $(".m-contact").addClass('d-none');
+  }else{
+    $(".d-contact").addClass('d-none');
+    $(".m-contact").removeClass('d-none');
+  }
+}
+
+$(document).ready(function() {
+  $(window).resize(function() {
+    setSize1();
+  })
+  
+  var docWidth = $(window).width();
+  if (docWidth <= 991) {
+    $(".d-rahu-h").addClass('d-none');
+    $(".mob-rahu-h").removeClass('d-none');
+  } else {
+    $(".mob-rahu-h").addClass('d-none');
+    $(".d-rahu-h").removeClass('d-none');
+  }
+
+  $(window).resize(function() {
+    var docWidth = $(document).width();
+    if (docWidth <= 991) {
+      $(".d-rahu-h").addClass('d-none');
+      $(".mob-rahu-h").removeClass('d-none');
+    } else {
+      $(".mob-rahu-h").addClass('d-none');
+      $(".d-rahu-h").removeClass('d-none');
+    }
+  })
+
+if ($.fn.tooltip) {
+    $("body").tooltip({
+      selector: '[data-toggle=tooltip]'
+    });
+  }
+
+
+  $('.copy-btn').click(function(event) {
+    event.preventDefault();
+    // or use return false;
+  });
+  var url = window.location.href;
+  $("#cpy").append(url).val(url);
+  new ClipboardJS('.copy-btn');
+
+  setTimeout(function(){
+    setSize1();
+  },1500);
+});

@@ -1,0 +1,51 @@
+'use strict';
+
+window.onload = function() {
+    // මුලින්ම Elements තියෙනවාද කියා පරීක්ෂා කිරීම
+    var testim = document.getElementById("testim"),
+        testimDotsParent = document.getElementById("testim-dots"),
+        testimContentParent = document.getElementById("testim-content");
+
+    // අවශ්‍ය Elements නැත්නම් මෙතනින් එහාට වැඩ කරන්නේ නැහැ (Error එක නවත්වනවා)
+    if (!testim || !testimDotsParent || !testimContentParent) {
+        console.log("Testimonial elements not found, skipping script.");
+        return; 
+    }
+
+    var testimDots = Array.prototype.slice.call(testimDotsParent.children),
+        testimContent = Array.prototype.slice.call(testimContentParent.children),
+        testimLeftArrow = document.getElementById("left-arrow"),
+        testimRightArrow = document.getElementById("right-arrow"),
+        testimSpeed = 4500,
+        currentSlide = 0,
+        currentActive = 0,
+        testimTimer;
+
+    function playSlide(slide) {
+        for (var k = 0; k < testimDots.length; k++) {
+            testimContent[k].classList.remove("active");
+            testimDots[k].classList.remove("active");
+        }
+        if (slide < 0) slide = currentSlide = testimContent.length - 1;
+        if (slide > testimContent.length - 1) slide = currentSlide = 0;
+        testimContent[slide].classList.add("active");
+        testimDots[slide].classList.add("active");
+        currentActive = currentSlide;
+        clearTimeout(testimTimer);
+        testimTimer = setTimeout(function() { playSlide(currentSlide += 1); }, testimSpeed);
+    }
+
+    if (testimLeftArrow) {
+        testimLeftArrow.onclick = function() { playSlide(currentSlide -= 1); };
+    }
+    
+    if (testimRightArrow) {
+        testimRightArrow.onclick = function() { playSlide(currentSlide += 1); };
+    }
+
+    for (var l = 0; l < testimDots.length; l++) {
+        testimDots[l].onclick = function() { playSlide(currentSlide = testimDots.indexOf(this)); };
+    }
+    
+    playSlide(currentSlide);
+};

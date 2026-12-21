@@ -1,0 +1,181 @@
+html,body{padding:0;margin:0;width:100%;text-align:center;background:#f7f7f7;font-family:'Lato',sans-serif}
+
+/* ===========================================================
+   1. FONT DEFINITIONS (@font-face) - font-display: swap සහිතව
+   =========================================================== */
+@font-face { font-family: 'wyaldevi'; src: url('/css/fonts/yaldevi.woff2') format('woff2'); font-display: swap; font-weight: normal; font-style: normal; }
+@font-face { font-family: 'wabaya'; src: url('/css/fonts/abhaya.woff2') format('woff2'); font-display: swap; font-weight: normal; font-style: normal; }
+@font-face { font-family: 'wabayab'; src: url('/css/fonts/abhaya-bold.woff2') format('woff2'); font-display: swap; font-weight: bold; font-style: normal; }
+@font-face { font-family: 'wgurulugomi'; src: url('/css/fonts/un-gurulugomi.woff2') format('woff2'); font-display: swap; font-weight: normal; font-style: normal; }
+@font-face { font-family: 'walakamanda'; src: url('/css/fonts/un-alakamanda.woff2') format('woff2'); font-display: swap; font-weight: normal; font-style: normal; }
+@font-face { font-family: 'wwarna'; src: url('/css/fonts/warna.woff2') format('woff2'); font-display: swap; font-weight: normal; font-style: normal; }
+@font-face { font-family: 'wagni'; src: url('/css/fonts/un-agni.woff2') format('woff2'); font-display: swap; font-weight: normal; font-style: normal; }
+@font-face { font-family: 'wbasuru'; src: url('/css/fonts/basuru.woff2') format('woff2'); font-display: swap; font-weight: normal; font-style: normal; }
+@font-face { font-family: 'wderana'; src: url('/css/fonts/derana.woff2') format('woff2'); font-display: swap; font-weight: normal; font-style: normal; }
+@font-face { font-family: 'wganganee'; src: url('/css/fonts/ganganee.woff2') format('woff2'); font-display: swap; font-weight: normal; font-style: normal; }
+@font-face { font-family: 'wmalithi'; src: url('/css/fonts/malithi.woff2') format('woff2'); font-display: swap; font-weight: normal; font-style: normal; }
+@font-face { font-family: 'wseth'; src: url('/css/fonts/seth.woff2') format('woff2'); font-display: swap; font-weight: normal; font-style: normal; }
+@font-face { font-family: 'wakhand'; src: url('/css/fonts/akhand-sinhala-regular.woff2') format('woff2'); font-display: swap; font-weight: normal; font-style: normal; }
+@font-face { font-family: 'wgemunu'; src: url('/css/fonts/gemunu-libre-regular.woff2') format('woff2'); font-display: swap; font-weight: normal; font-style: normal; }
+@font-face { font-family: 'wdejaVuSans'; src: url('/css/fonts/dejavuSans-extraLight.woff2') format('woff2'); font-display: swap; font-weight: 200; font-style: normal; }
+@font-face { font-family: 'wdejaVuSansbold'; src: url('/css/fonts/dejavusanscondensed.woff2') format('woff2'); font-display: swap; font-weight: bold; font-style: normal; }
+@font-face { font-family: 'wdisapamok'; src: url('/css/fonts/un-disapamok.woff2') format('woff2'); font-display: swap; font-weight: normal; font-style: normal; }
+@font-face { font-family: 'wisiwara'; src: url('/css/fonts/un-isiwara.woff2') format('woff2'); font-display: swap; font-weight: normal; font-style: normal; }
+@font-face { font-family: 'wjunicode'; src: url('/css/fonts/junicode-italic.woff2') format('woff2'); font-display: swap; font-style: italic; font-weight: normal; }
+@font-face { font-family: 'Font Awesome 5 Free'; font-style: normal; font-weight: 900; font-display: swap; src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/webfonts/fa-solid-900.woff2') format('woff2'); }
+@font-face { font-family: 'Font Awesome 5 Brands'; font-style: normal; font-weight: 400; font-display: swap; src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/webfonts/fa-brands-400.woff2') format('woff2'); }
+
+/* ===========================================================
+   2. FONT HELPER CLASSES
+   =========================================================== */
+.fw-yaldevi { font-family: 'wyaldevi', sans-serif !important; }
+.fw-abaya { font-family: 'wabaya', serif !important; }
+.fw-abayab { font-family: 'wabayab', serif !important; }
+.fw-gurulugomi { font-family: 'wgurulugomi', sans-serif !important; }
+.fw-alakamanda { font-family: 'walakamanda', cursive !important; }
+.fw-warna { font-family: 'wwarna', sans-serif !important; }
+.fw-agni { font-family: 'wagni', serif !important; }
+.fw-basuru { font-family: 'wbasuru', serif !important; }
+.fw-derana { font-family: 'wderana', serif !important; }
+.fw-ganganee { font-family: 'wganganee', serif !important; }
+.fw-malithi { font-family: 'wmalithi', serif !important; }
+.fw-seth { font-family: 'wseth', serif !important; }
+.fw-akhand { font-family: 'wakhand', sans-serif !important; }
+.fw-gemunu { font-family: 'wgemunu', sans-serif !important; }
+.fw-dejaeng { font-family: 'wdejavusans', sans-serif !important; }
+.fw-dejaengbold { font-family: 'wdejavusansbold', sans-serif !important; }
+.fw-disapamok { font-family: 'wdisapamok', serif !important; }
+.fw-isiwara { font-family: 'wisiwara', serif !important; }
+.fw-junicode { font-family: 'wjunicode', serif !important; }
+
+.fs-1{font-size:1px!important}.fs-2{font-size:2px!important}.fs-3{font-size:3px!important}.fs-4{font-size:4px!important}.fs-5{font-size:5px!important}.fs-6{font-size:6px!important}.fs-7{font-size:7px!important}.fs-8{font-size:8px!important}.fs-9{font-size:9px!important}.fs-10{font-size:10px!important}.fs-11{font-size:11px!important}.fs-12{font-size:12px!important}.fs-13{font-size:13px!important}.fs-14{font-size:14px!important}.fs-15{font-size:15px!important}.fs-16{font-size:16px!important}.fs-17{font-size:17px!important}.fs-18{font-size:18px!important}.fs-19{font-size:19px!important}.fs-20{font-size:20px!important}.fs-21{font-size:21px!important}.fs-22{font-size:22px!important}.fs-23{font-size:23px!important}.fs-24{font-size:24px!important}.fs-25{font-size:25px!important}.fs-26{font-size:26px!important}.fs-27{font-size:27px!important}.fs-28{font-size:28px!important}.fs-29{font-size:29px!important}.fs-30{font-size:30px!important}.fs-31{font-size:31px!important}.fs-32{font-size:32px!important}.fs-33{font-size:33px!important}.fs-34{font-size:34px!important}.fs-35{font-size:35px!important}.fs-36{font-size:36px!important}
+
+/* --- Root & Basic --- */
+:root { --bottom: ftrHeight; }
+.headerzinex { z-index: 10000; }
+
+/* --- Logos --- */
+.porondam-logo { height: 35px; width: 161px; border: none; }
+.porondam-logo-mobile {
+    height: 20px; width: 138px; border: none;
+    background-image: url(/images/Porondam.lk_logo_mobile.png);
+    display: inline-block; background-size: contain;
+    margin-top: 6px; float: left;
+}
+
+/* --- Menu & Buttons --- */
+a.menu-link { color: #ffffff; }
+.menu-link:hover { color: white; text-decoration: none; }
+a.menu-link:focus, .linkbtn:focus { outline: none; }
+
+.linkbtn { background-color: transparent; border-radius: 0; height: 55px; display: inline-block; padding-top: 15px; }
+.linkbtn:hover { background-color: rgb(80, 78, 78); border-radius: 0; }
+
+.menubtn { font-size: 20px; color: #ffffff; cursor: pointer; background: transparent; float: right; display: inline-block; }
+.menubtn:hover { color: white; }
+
+.full-width-menu { width: 100%; background: #242424; display: block; overflow: hidden; padding: 3px 15px 5px; }
+.menu-link-mobile { display: inline-block; overflow: hidden; }
+
+/* --- Overlay Menu (Non-composited animations නිවැරදි කර ඇත) --- */
+.overlay {
+    height: 100%; width: 0; position: fixed; z-index: 100002 !important; top: 0; left: 0;
+    background-color: rgba(0, 0, 0, 0.9); overflow-x: hidden;
+    transition: width 0.4s ease;
+}
+.overlay-content { position: relative; top: 60px; width: 100%; text-align: center; margin-top: 20px; }
+.overlay a {
+    padding: 5px 0; text-decoration: none; font-size: 18px; color: #fff;
+    display: block; transition: color 0.3s ease;
+}
+.overlay a:hover, .overlay a:focus { color: #f1f1f1; }
+.overlay .closebtn {
+    position: absolute; top: 5px; right: 15px;
+    z-index: 100003 !important; color: #ffffff !important; opacity: 1 !important; font-size: 20px !important;
+}
+
+@media screen and (max-height: 450px) {
+    .overlay a { font-size: 20px; }
+    .overlay .closebtn { font-size: 35px; top: 5px; right: 15px; }
+}
+
+/* --- Utility Classes (WCAG AA Contrast > 4.5:1 අනුකූලව) --- */
+.bg-none { background: transparent; }
+.bgdark { background: #333333; }
+.bg-orange { background-color: #A64B00; }
+.bg-light-orange { background-color: #b34700 !important; }
+.text-amber { color: #963d00; }
+.color-trans { color: transparent; }
+.h-0i { height: 0 !important; }
+.op-0 { opacity: 0; }
+#cpy { width: 0; height: 0; }
+
+/* --- Preloader --- */
+.preloader { background: #aaaaaa66; width: 100vw; height: 100vh; position: fixed; z-index: 1001; display: flex; }
+.preloader .center {
+    padding: 1rem; background: #000a; display: flex; align-items: center;
+    margin: auto; border-radius: 5px;
+}
+
+/* --- Scroll Animations --- */
+.smart-scroll { position: fixed; bottom: 0; right: 0; left: 0; z-index: 1000 !important; will-change: transform; }
+.scrolled-down { transform: translateY(100%); transition: transform 0.3s ease-in-out; }
+.scrolled-up { transform: translateY(0); transition: transform 0.3s ease-in-out; }
+.op-out { opacity: 0; transition: opacity 10ms ease-in-out; }
+.tooltip .tooltip-top { position: absolute; bottom: 20px; }
+
+/* --- Placeholders (WCAG Contrast අනුකූලව) --- */
+::placeholder { color: #595959 !important; opacity: 1; }
+::-webkit-input-placeholder { color: #595959 !important; }
+::-ms-input-placeholder { color: #595959 !important; }
+
+h1,h2,h3,h4,h5,h6,h7,hr{padding:0;margin:0}
+
+@media only screen and (max-width:599px){.owl-nav{display:none}.cus-owl-carousel .owl-nav{display:block!important}.owl-nav .owl-prev{position:absolute!important;left:-15px!important}.owl-nav .owl-next{position:absolute!important;right:-15px!important}}@-webkit-keyframes Gradient{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}@keyframes Gradient{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}.owl-prev,.owl-next{color:#000!important;position:absolute;top:15%;background-color:transparent!important;outline:0!important}.owl-prev{left:-2rem;font-size:3rem!important}.owl-next{right:-2rem;font-size:3rem!important}.cus-container{width:80%!important}.item a.td-none{display:inline-block;overflow:hidden;border:1px solid transparent;border-radius:5px;transition:background-color .2s ease,box-shadow .2s ease}.item a{display:inline-block;overflow:hidden;border:1px solid transparent;border-radius:20px;transition:background-color .2s ease,box-shadow .2s ease}.item a:hover,.item a.active{background-color:#ffa43d;border-radius:20px;border:1px solid #ffa43d}.item a.td-none:hover,.item a.td-none.active{background-color:#fff!important;border-radius:5px;border:1px solid #fff!important;-webkit-box-shadow:0 2px 9px 4px rgba(207,207,207,.5);box-shadow:0 2px 9px 4px rgba(207,207,207,.5)}.text-brown{color:#5a1200}.td-none{text-decoration:none!important}.text-orange{color:#b34700}ul.ls-none li{list-style:none!important;padding:3px}ul.ls-none li a{text-decoration:none!important;color:#fff!important;font-weight:400;font-size:15px}ul.ls-none li.link:hover{background-color:#181818;padding:3px;transition:background-color 200ms ease}.height-one{height:1px;margin-bottom:15px;margin-left:0;margin-right:0;border-color:#757575;background-color:#d4d4d4}.filter-gc{-webkit-filter:grayscale(100%);filter:grayscale(100%)}.carousel-img{width:320px;height:168px}.carousel-img-wide{width:100%;height:100%}.img-box{width:320px;height:168px}.img-box-wide{width:60%}.img-box-wide-80{width:80%}a.text-brown:hover{color:#4d0000!important;text-decoration:none!important}
+
+/* Sticky Menu ක්‍රියාවලිය */
+header, .full-width-menu, .header-container {
+    overflow: visible !important;
+}
+header {
+    display: contents !important;
+}
+.sticky-top {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100000 !important;
+    background-color: #333 !important;
+}
+
+/* Mobile H1 Single-Line Auto-Fit */
+@media (max-width: 768px) {
+    .header-container .container-fluid {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+        padding-top: 4px !important;
+        padding-bottom: 4px !important;
+    }
+    .header-container .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    .header-container .container {
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+        max-width: 100% !important;
+    }
+    .header-container h1 {
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis;
+        line-height: 1.3 !important;
+        margin: 2px 0 !important;
+        padding: 0 !important;
+        font-size: clamp(12px, 4.2vw, 18px) !important;
+    }
+    .header-container h1 a {
+        white-space: nowrap !important;
+        display: inline-block;
+    }
+}
