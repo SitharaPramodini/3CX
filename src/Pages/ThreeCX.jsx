@@ -25,6 +25,7 @@ import {
 // import ContactUs from "../Components/Home-Components/ContactUs";
 // import Footer from "../Components/Footer";
 import { siteConfig } from "../config/site";
+import { useScrollAnimations, refreshScrollTriggers } from "../hooks/use-scroll-animations";
 import bgvideo from "/Network.mp4";
 
 /* ==========================================================================
@@ -353,12 +354,13 @@ const AssetImg = ({ src, alt, className = "", boxClassName = "", optional = fals
       decoding="async"
       className={className}
       onError={() => setFailed(true)}
+      onLoad={refreshScrollTriggers}
     />
   );
 };
 
 const SectionHeading = ({ eyebrow, title, intro, center = false }) => (
-  <div className={`max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
+  <div data-anim="heading" className={`max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
     {eyebrow && (
       <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#ff6000] sm:text-sm">
         {eyebrow}
@@ -513,20 +515,28 @@ const useThreeCXSeo = () => {
 const ThreeCX = () => {
   const [openFaq, setOpenFaq] = useState(0);
   useThreeCXSeo();
+  const scope = useScrollAnimations();
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
+  // Opening an answer changes page height, which invalidates every trigger
+  // measured below it.
+  useEffect(() => {
+    refreshScrollTriggers();
+  }, [openFaq]);
+
   return (
-    <div className="bg-gray-900 text-gray-100">
+    <div ref={scope} className="bg-gray-900 text-gray-100">
       {/* ---------- HERO ---------- */}
-      <section className="land relative flex w-full bg-slate-900">
+      <section data-anim="hero" className="land relative flex w-full overflow-hidden bg-slate-900">
         <video
           autoPlay
           muted
           loop
           playsInline
+          data-anim="hero-media"
           className="absolute left-0 top-0 h-full w-full object-cover"
         >
           <source src={bgvideo} type="video/mp4" />
@@ -534,7 +544,10 @@ const ThreeCX = () => {
         </video>
 
         <div className="relative z-10 w-full bg-black/70 px-4 py-28 sm:px-6 lg:px-10 lg:py-32">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div
+            data-anim="hero-copy"
+            className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16"
+          >
             <div>
               {/* 3CX logo sits on white - the official mark is blue/grey and
                   must not be recoloured or placed on a dark ground. */}
@@ -616,7 +629,7 @@ const ThreeCX = () => {
             intro="3CX is a software-based PBX that runs in the cloud or on your own server. It replaces the hardware PABX with a platform your team reaches from a browser, a desktop app or a mobile phone - and it brings website live chat, WhatsApp, SMS and video conferencing into the same place as voice."
           />
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-anim="stagger" className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { value: "350,000+", label: "Customers worldwide" },
               { value: "Open SIP", label: "Your choice of trunk & handset" },
@@ -642,7 +655,7 @@ const ThreeCX = () => {
             center
           />
 
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div data-anim="stagger" className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map(({ icon: Icon, title, body }) => (
               <div key={title} className={`group ${CARD_BASE} ${CARD_HOVER} p-7`}>
                 <span className={ICON_CHIP}>
@@ -670,7 +683,7 @@ const ThreeCX = () => {
             center
           />
 
-          <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div data-anim="stagger" className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {ASSETS.screenshots.map(({ src, title, caption }) => (
               <figure key={src} className={`group overflow-hidden ${CARD_BASE} ${CARD_HOVER}`}>
                 {/* Kit screenshots are all 1200x680, so an exact-ratio box
@@ -705,7 +718,7 @@ const ThreeCX = () => {
             intro="The same software and the same licence. We will recommend a model based on your sites, call volumes and data-residency requirements."
           />
 
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          <div data-anim="stagger" className="mt-14 grid gap-6 lg:grid-cols-3">
             {DEPLOYMENTS.map(({ icon: Icon, title, body, points }) => (
               <div key={title} className={`group flex flex-col ${CARD_BASE} ${CARD_HOVER} p-8`}>
                 <span className={ICON_CHIP}>
@@ -739,7 +752,7 @@ const ThreeCX = () => {
             center
           />
 
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          <div data-anim="stagger" className="mt-14 grid gap-6 lg:grid-cols-3">
             {EDITIONS.map(({ name, tag, body, points, highlight }) => (
               <div
                 key={name}
@@ -785,7 +798,7 @@ const ThreeCX = () => {
             intro="3CX is straightforward software. Getting a phone estate cut over without dropping a customer call is not. That is the part we do - and we have done it across banking, hospitality, manufacturing, government and enterprise in Sri Lanka."
           />
 
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div data-anim="stagger" className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {FIT_SERVICES.map(({ icon: Icon, title, body }) => (
               <div key={title} className={`group ${CARD_BASE} ${CARD_HOVER} p-7`}>
                 <span className={ICON_CHIP}>
@@ -830,7 +843,7 @@ const ThreeCX = () => {
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="How we deliver" title="From first call to live system" />
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          <div data-anim="stagger" className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {STEPS.map(({ step, title, body }) => (
               <div key={step} className={`group ${CARD_BASE} ${CARD_HOVER} p-6`}>
                 <span className="text-3xl font-bold text-[#ff6000]/40 transition-colors duration-300 group-hover:text-[#ff6000]">
@@ -851,7 +864,7 @@ const ThreeCX = () => {
         <div className="mx-auto max-w-4xl">
           <SectionHeading eyebrow="FAQ" title="3CX in Sri Lanka - common questions" center />
 
-          <div className="mt-12 space-y-4">
+          <div data-anim="stagger" className="mt-12 space-y-4">
             {FAQS.map(({ q, a }, i) => {
               const open = openFaq === i;
               return (
